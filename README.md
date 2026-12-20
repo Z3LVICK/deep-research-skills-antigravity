@@ -16,11 +16,14 @@ Clone this repository, install the Python dependency, and start Antigravity from
 ```bash
 git clone https://github.com/Z3LVICK/deep-research-skills-antigravity.git
 cd deep-research-skills-antigravity
-python -m pip install pyyaml
+python -m pip install -r requirements.txt
+python -c "import yaml; print('PyYAML', yaml.__version__)"
 agy
 ```
 
 In the Antigravity app, clone the repository, then open the cloned `deep-research-skills-antigravity` folder as a project. The skills and research subagent are discovered from `.agents/`; the helper scripts are available in `scripts/`.
+
+`requirements.txt` installs the **PyYAML** distribution. Its Python import name is `yaml`. Run the install in the same environment where Antigravity will run `python scripts/validate_json.py`. On Windows, if `python` is not recognized, use `py -m pip install -r requirements.txt` and verify with `py -c "import yaml; print(yaml.__version__)"`.
 
 ### Install into an existing workspace
 
@@ -34,7 +37,9 @@ $package = (Get-Location).Path
 New-Item -ItemType Directory -Force "$workspace\.agents", "$workspace\scripts" | Out-Null
 Copy-Item -Recurse -Force "$package\.agents\*" "$workspace\.agents\"
 Copy-Item -Recurse -Force "$package\scripts\*" "$workspace\scripts\"
-python -m pip install pyyaml
+Copy-Item -Force "$package\requirements.txt" "$workspace\requirements.txt"
+python -m pip install -r "$workspace\requirements.txt"
+python -c "import yaml; print('PyYAML', yaml.__version__)"
 Set-Location $workspace
 agy
 ```
@@ -47,7 +52,9 @@ PACKAGE="$PWD"
 mkdir -p "$WORKSPACE/.agents" "$WORKSPACE/scripts"
 cp -R "$PACKAGE/.agents/." "$WORKSPACE/.agents/"
 cp -R "$PACKAGE/scripts/." "$WORKSPACE/scripts/"
-python -m pip install pyyaml
+cp "$PACKAGE/requirements.txt" "$WORKSPACE/requirements.txt"
+python -m pip install -r "$WORKSPACE/requirements.txt"
+python -c "import yaml; print('PyYAML', yaml.__version__)"
 cd "$WORKSPACE"
 agy
 ```
@@ -81,5 +88,6 @@ Approve the proposed items and fields, then run:
 
 - `.agents/skills/<skill>/SKILL.md`: Antigravity skill definitions
 - `.agents/agents/web-researcher.md`: concurrent web research subagent
+- `requirements.txt`: Python dependencies, including PyYAML
 - `scripts/validate_json.py`: field coverage validator
 - `scripts/generate_report.py`: Markdown report generator
