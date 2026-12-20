@@ -9,21 +9,57 @@ It provides a two-phase human-in-the-loop research workflow:
 
 ## Install
 
-### Quick start: use as your Antigravity workspace
+### Antigravity CLI
 
-Clone this repository, install the Python dependency, and start Antigravity from the cloned folder. This works in both the CLI and the app:
+First install the separate Antigravity CLI. On Windows PowerShell, use the [official installer](https://antigravity.google/docs/getting-started#antigravity-cli):
 
-```bash
+```powershell
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+Close and reopen PowerShell, then verify the CLI is on PATH:
+
+```powershell
+agy --version
+```
+
+Now clone this repository, install its Python dependency, and launch the CLI from the repository folder:
+
+```powershell
 git clone https://github.com/Z3LVICK/deep-research-skills-antigravity.git
-cd deep-research-skills-antigravity
+Set-Location deep-research-skills-antigravity
 python -m pip install -r requirements.txt
 python -c "import yaml; print('PyYAML', yaml.__version__)"
 agy
 ```
 
-In the Antigravity app, clone the repository, then open the cloned `deep-research-skills-antigravity` folder as a project. The skills and research subagent are discovered from `.agents/`; the helper scripts are available in `scripts/`.
+On macOS/Linux, install the CLI with the [official installer](https://antigravity.google/docs/getting-started#antigravity-cli), then clone and launch:
 
-`requirements.txt` installs the **PyYAML** distribution. Its Python import name is `yaml`. Run the install in the same environment where Antigravity will run `python scripts/validate_json.py`. On Windows, if `python` is not recognized, use `py -m pip install -r requirements.txt` and verify with `py -c "import yaml; print(yaml.__version__)"`.
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+git clone https://github.com/Z3LVICK/deep-research-skills-antigravity.git
+cd deep-research-skills-antigravity
+python3 -m pip install -r requirements.txt
+python3 -c "import yaml; print('PyYAML', yaml.__version__)"
+agy
+```
+
+If PowerShell says `agy` is not recognized after installation, open a new terminal window. The installer places the binary in `%LOCALAPPDATA%\agy\bin`; you can verify it directly with `& "$env:LOCALAPPDATA\agy\bin\agy.exe" --version`.
+
+### Antigravity app (UI)
+
+No `agy` command or CLI install is needed for the desktop app. Clone the repository and install the dependency:
+
+```powershell
+git clone https://github.com/Z3LVICK/deep-research-skills-antigravity.git
+Set-Location deep-research-skills-antigravity
+python -m pip install -r requirements.txt
+python -c "import yaml; print('PyYAML', yaml.__version__)"
+```
+
+In the Antigravity app, click **New Project** → **Add Folder**, select the cloned `deep-research-skills-antigravity` folder, and create the project. Start a conversation in that project and run `/research <topic>`. Antigravity discovers skills and the research subagent from `.agents/`; helper scripts are in `scripts/`.
+
+`requirements.txt` installs the **PyYAML** distribution. Its Python import name is `yaml`. Install it in the same Python environment where the scripts will run. On Windows, if `python` is not recognized, use `py -m pip install -r requirements.txt` and verify with `py -c "import yaml; print(yaml.__version__)"`.
 
 ### Install into an existing workspace
 
@@ -40,8 +76,6 @@ Copy-Item -Recurse -Force "$package\scripts\*" "$workspace\scripts\"
 Copy-Item -Force "$package\requirements.txt" "$workspace\requirements.txt"
 python -m pip install -r "$workspace\requirements.txt"
 python -c "import yaml; print('PyYAML', yaml.__version__)"
-Set-Location $workspace
-agy
 ```
 
 **macOS/Linux** (run from the cloned repository):
@@ -55,11 +89,9 @@ cp -R "$PACKAGE/scripts/." "$WORKSPACE/scripts/"
 cp "$PACKAGE/requirements.txt" "$WORKSPACE/requirements.txt"
 python -m pip install -r "$WORKSPACE/requirements.txt"
 python -c "import yaml; print('PyYAML', yaml.__version__)"
-cd "$WORKSPACE"
-agy
 ```
 
-For the UI, open the target workspace folder in the Antigravity app after copying the files. If you use global skills instead, Antigravity supports `%USERPROFILE%\.gemini\config\skills\` and `%USERPROFILE%\.gemini\config\agents\`; the CLI also discovers skills under `%USERPROFILE%\.gemini\antigravity-cli\skills\` and `%USERPROFILE%\.gemini\skills\`. Global skill installation does not install the helper scripts, so keep `scripts/` in each project where you run the workflow.
+After copying, either open `$workspace` as a project in the Antigravity app or run `agy` from that folder if the CLI is installed. If you use global skills instead, Antigravity supports `%USERPROFILE%\.gemini\config\skills\` and `%USERPROFILE%\.gemini\config\agents\`; the CLI also discovers skills under `%USERPROFILE%\.gemini\antigravity-cli\skills\` and `%USERPROFILE%\.gemini\skills\`. Global skill installation does not install the helper scripts, so keep `scripts/` in each project where you run the workflow.
 
 ## Slash commands
 
